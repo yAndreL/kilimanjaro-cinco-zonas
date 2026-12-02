@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kilimanjaro, cinco zonas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: documental, frases curtas, cada zona fala do que se vê nela.
+   IDEA: a página é a própria subida: um campo de cor por zona climática, da plantação ao gelo.
+   PICTURE: pôster da montanha com o gelo de 1912 escondido sob o cursor; Kibo em 3D que vira a cada zona.
+   COLOUR and TYPE: ouro de savana, verde de bananeira, floresta, ocre de charneca, lava e gelo; Anybody condensada nos títulos, Instrument Sans no texto.
+   LAYOUT: blocos de cor de borda a borda; zonas com palco 3D fixo à direita; rotas montadas por cursores da equipe. */
+:root{color-scheme:light;--gold:#e8b23a;--slate:#2c3147;--ice:#dff0f7;--night:#13233b;--lava:#2a2220;--paper:#ffffff;--ink:#13233b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--gold);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anybody",system-ui,sans-serif;margin:0;text-wrap:balance}
+a{color:inherit}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:600 15px/1 "Instrument Sans",sans-serif;background:var(--slate);color:#fff;text-decoration:none;cursor:pointer}
+.pill:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* hero */
+.hero{position:relative;padding:20px max(5vw,16px) 0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav b{font:800 18px/1 "Anybody",sans-serif;font-variation-settings:"wdth" 120}
+.htop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px clamp(16px,4vw,56px);align-items:flex-end;margin-top:clamp(28px,6vh,64px)}
+.hero h1{font-size:clamp(64px,13.5vw,210px);line-height:.82;font-weight:900;font-variation-settings:"wdth" 58;letter-spacing:-.01em;color:var(--slate)}
+.hero .lede{flex:0 1 34ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin:0 0 .5em}
+.hfig{position:relative;height:clamp(300px,58vh,640px);margin:clamp(12px,3vh,28px) calc(-1*max(5vw,16px)) 0;touch-action:pan-y;cursor:crosshair}
+.hfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hcap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;background:#c4862b;color:#1c1408;padding:14px max(5vw,16px);margin:0 calc(-1*max(5vw,16px))}
+.hcap p{margin:0;max-width:62ch}
+
+/* zonas */
+#zonas{--zbg:#4d7a2e;--zink:#f4f7ec;background:var(--zbg);color:var(--zink);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.stage{grid-column:2;grid-row:1/span 5;position:sticky;top:0;height:100svh;align-self:start}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zalt{position:absolute;left:0;right:0;bottom:clamp(16px,5vh,48px);text-align:center;font:900 clamp(40px,6.2vw,92px)/1 "Anybody",sans-serif;font-variation-settings:"wdth" 70;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.zona{grid-column:1;min-height:100svh;display:flex;align-items:center;padding:12svh max(5vw,16px)}
+.zona .t{max-width:440px;padding:22px 24px;border-radius:18px;background:var(--zbg)}
+.zona .n{font-size:15px;opacity:.85;margin:0 0 6px}
+.zona h2{font-size:clamp(34px,4.4vw,52px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80;margin-bottom:14px}
+.zona p{margin:0;font-size:17px}
+.za{display:none}
+
+/* vulcão */
+#vulcao{position:relative;background:var(--lava);color:#f3e9e2;min-height:100svh;overflow:hidden}
+#vulcao canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#vulcao .t{position:relative;z-index:1;max-width:470px;padding:clamp(40px,10vh,96px) max(5vw,16px);pointer-events:none}
+#vulcao h2{font-size:clamp(36px,4.6vw,56px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80;margin-bottom:16px}
+#vulcao p{margin:0 0 12px}
+#vulcao .hint{color:#f0a37a}
+
+/* rotas */
+#rotas{background:var(--paper);color:var(--ink)}
+.rpin{position:relative;min-height:100svh;padding:clamp(28px,7vh,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:12px 40px;align-items:end;margin-bottom:clamp(18px,4vh,36px);max-width:1240px}
+#rotas h2{font-size:clamp(34px,4.6vw,58px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80}
+.rhead p{margin:0;color:#3d4a63}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1240px}
+.card{border-radius:18px;padding:18px 20px;color:var(--ink);will-change:transform}
+.card h3{font-size:24px;line-height:1.05;font-weight:800;font-variation-settings:"wdth" 90}
+.card .d{font-size:14px;margin:4px 0 8px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.cur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;will-change:transform}
+.cur svg{display:block;width:22px;height:28px;filter:drop-shadow(0 1px 1px #0004)}
+.cur span{position:absolute;left:18px;top:20px;padding:3px 10px;border-radius:999px;font:600 13px/1.4 "Instrument Sans",sans-serif;color:#fff;white-space:nowrap}
+
+/* cume e rodapé */
+.cume{background:var(--night);color:var(--ice);padding:clamp(48px,9vw,120px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end}
+.cume .big{font:900 clamp(72px,12vw,180px)/.85 "Anybody",sans-serif;font-variation-settings:"wdth" 60;font-variant-numeric:tabular-nums}
+.cume .big small{display:block;font-size:.22em;font-variation-settings:"wdth" 100;font-weight:700;margin-top:.5em;line-height:1.2}
+.cume p{margin:0 0 14px;max-width:56ch}
+.feito{background:var(--ice);color:var(--night);padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.feito h2{font-size:clamp(30px,3.4vw,42px);font-weight:850;font-variation-settings:"wdth" 85;margin-bottom:8px}
+.feito>p{max-width:62ch;margin:0 0 24px}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;max-width:1240px}
+.fx div{background:#fff;border-radius:18px;padding:20px 22px}
+.fx h3{font-size:20px;font-weight:800;font-variation-settings:"wdth" 95;margin-bottom:6px}
+.fx p{margin:0;font-size:15px;color:#3d4a63}
+footer{background:var(--night);color:#b9c6da;padding:22px max(5vw,16px) 36px;font-size:14px}
+
+@media(max-width:760px){
+  .htop{grid-template-columns:minmax(0,1fr)}
+  #zonas{grid-template-columns:minmax(0,1fr)}
+  .stage{grid-column:1;grid-row:auto;height:52svh;z-index:1}
+  .za{display:inline}.zalt{display:none}
+  .zona{grid-column:1;min-height:90svh;align-items:flex-end;padding:0 16px 8svh;position:relative;z-index:2}
+  .rhead{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:12px 14px}.card h3{font-size:19px}.card p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cume{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.cur{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><b>Kilimanjaro</b><a class="pill ghost" href="#rotas">Ver as rotas</a></nav>
+  <div class="htop">
+    <h1>Kilimanjaro</h1>
+    <p class="lede">Cinco climas numa subida só: da plantação de banana ao gelo do cume, a 5.895 metros, no ponto mais alto da África.</p>
+  </div>
+  <div class="hfig" id="hfig"><canvas id="liq" aria-label="Ilustração do Kilimanjaro hoje; sob o cursor aparece a montanha em 1912, com muito mais gelo" role="img"></canvas></div>
+  <div class="hcap">
+    <p>Passe o cursor sobre a montanha para ver o gelo de 1912. Desde então, cerca de 85% sumiu: eram 11,4 km² de gelo, e em 2011 restavam 1,76 km².</p>
+    <button class="pill" id="tog" type="button" aria-pressed="false">Mostrar 1912 inteiro</button>
+  </div>
+</header>
+
+<section id="zonas" aria-label="As cinco zonas climáticas">
+  <div class="stage"><canvas id="kibo" aria-hidden="true"></canvas><div class="zalt" id="zalt">800 a 1.800 m</div></div>
+</section>
+
+<section id="vulcao" aria-label="O vulcão">
+  <canvas id="rocks" aria-hidden="true"></canvas>
+  <div class="t">
+    <h2>Kibo é um vulcão adormecido</h2>
+    <p>O Kilimanjaro tem três cones vulcânicos: Shira, o mais antigo, Mawenzi, com seus picos recortados, e Kibo, o mais alto e o mais novo.</p>
+    <p>Kibo não é considerado extinto: ainda há fumarolas soltando gás dentro da cratera.</p>
+    <p class="hint">Passe o cursor pelas pedras. Clique para arremessar.</p>
+  </div>
+</section>
+
+<section id="rotas">
+  <div class="rpin" id="rpin">
+    <div class="rhead">
+      <h2 id="rt">Seis caminhos até o Uhuru</h2>
+      <p>Ninguém sobe sozinho: toda expedição leva guias, carregadores e cozinheiros. Role e veja a equipe montar as rotas.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="cume">
+  <div class="big">5.895 m<small>Uhuru Peak, na borda da cratera do Kibo</small></div>
+  <div>
+    <p>Em 6 de outubro de 1889, o geógrafo alemão Hans Meyer e o alpinista austríaco Ludwig Purtscheller chegaram ao topo. O caminho foi guiado por Yohani Kinyala Lauwo, um chagga das encostas da montanha.</p>
+    <p>Lá em cima, o ar tem cerca de metade do oxigênio do nível do mar. Os estudos de 2013 estimam que o gelo do platô pode desaparecer por volta de 2040.</p>
+  </div>
+</section>
+
+<section class="feito" id="feito">
+  <h2>Como foi feito</h2>
+  <p>Quatro efeitos do vídeo "10 efeitos de site que não têm cara de IA", adaptados ao Kilimanjaro com Three.js, canvas e GSAP ScrollTrigger.</p>
+  <div class="fx">
+    <div><h3>Liquid cursor reveal</h3><p>O cursor vira uma mancha líquida que mostra a montanha de 1912 por baixo da de hoje. Referência: site do Lando Norris.</p></div>
+    <div><h3>3D product flip</h3><p>O Kibo em 3D vira a cada zona e destaca a faixa de altitude onde você está, como a lata que troca de rótulo. Referência: MAWA.</p></div>
+    <div><h3>Object click momentum</h3><p>Pedras vulcânicas com física: o cursor empurra, o clique arremessa. Referência: Lusion.</p></div>
+    <div><h3>Agentic build</h3><p>Os cursores do guia, do carregador e do cozinheiro montam os cards das rotas conforme você rola. Referência: portfólio do Sahir.</p></div>
+  </div>
+</section>
+<footer>Faixas de altitude das zonas são aproximadas e variam conforme a encosta. Dados do gelo: Cullen et al., The Cryosphere, 2013.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ZONES=[
+ {n:'Cultivo',a:'800 a 1.800 m',bg:'#4d7a2e',ink:'#f4f7ec',t:'As encostas do sul são terra dos chagga: bananeiras, café e milho em solo vulcânico fértil. É daqui que saem as trilhas.'},
+ {n:'Floresta tropical',a:'1.800 a 2.800 m',bg:'#143d2b',ink:'#dcebdc',t:'A zona mais úmida da montanha. Figueiras, samambaias gigantes e líquens pendurados nos galhos; macacos colobos preto e branco nas copas.'},
+ {n:'Charneca',a:'2.800 a 4.000 m',bg:'#d39345',ink:'#1d160c',t:'As árvores somem e ficam as urzes, as lobélias e os senécios gigantes, plantas que só existem nas montanhas altas da África Oriental.'},
+ {n:'Deserto alpino',a:'4.000 a 5.000 m',bg:'#4a3c37',ink:'#f1e9e4',t:'Quase não chove. O sol queima de dia e tudo congela à noite. Entre as pedras vulcânicas, quase nada cresce.'},
+ {n:'Ártico',a:'acima de 5.000 m',bg:'#dff0f7',ink:'#13233b',t:'Cinzas, a cratera do Kibo e o que resta das geleiras. A subida final começa à meia-noite para chegar ao cume no nascer do sol.'}
+];
+const ROUTES=[
+ {n:'Marangu',d:'5 a 6 dias',t:'A única com cabanas em vez de barracas. Sobe e desce pelo mesmo caminho, a sudeste.',c:'#4d7a2e',k:'#f4f7ec'},
+ {n:'Machame',d:'6 a 7 dias',t:'A mais procurada. Cruza a parede de Barranco e a paisagem muda todo dia.',c:'#d39345',k:'#1d160c'},
+ {n:'Lemosho',d:'7 a 8 dias',t:'Começa no oeste, atravessa o platô de Shira e dá mais tempo para aclimatar.',c:'#dff0f7',k:'#13233b'},
+ {n:'Rongai',d:'6 a 7 dias',t:'A única que sobe pelo norte, perto do Quênia. Mais seca e mais vazia.',c:'#e8b23a',k:'#1d160c'},
+ {n:'Umbwe',d:'6 a 7 dias',t:'A mais íngreme e direta. Pouco tempo para o corpo se acostumar.',c:'#4a3c37',k:'#f1e9e4'},
+ {n:'Circuito Norte',d:'8 a 9 dias',t:'A mais longa: contorna o Kibo pelo norte antes do ataque ao cume.',c:'#143d2b',k:'#dcebdc'}
+];
+const zs=document.getElementById('zonas');
+zs.insertAdjacentHTML('beforeend',ZONES.map((z,i)=>`<div class="zona" data-i="${i}"><div class="t"><p class="n">Zona ${i+1} de 5<span class="za">, ${z.a}</span></p><h2>${z.n}</h2><p>${z.t}</p></div></div>`).join(''));
+document.getElementById('grid').innerHTML=ROUTES.map(r=>`<article class="card" style="background:${r.c};color:${r.k}"><h3>${r.n}</h3><p class="d">${r.d}</p><p>${r.t}</p></article>`).join('');
+
+/* ---------- 1. Liquid cursor reveal ---------- */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const P_NOW={sky:'#e8b23a',sun:'#f4d27a',m:'#2c3147',sh:'#22263a',mw:'#3a405c',cl:'#f6e3b4',gr:'#c4862b',ac:'#2c3147',ice:'#f7f9fb'};
+const P_OLD={sky:'#d8ccb6',sun:'#ebe2d2',m:'#5b5248',sh:'#4b433a',mw:'#6b6155',cl:'#efe7d9',gr:'#b6a585',ac:'#4b433a',ice:'#fdfaf4'};
+function scene(c,w,h,P,old){
+ const r=rng(7),S=Math.max(w,h*1.9),ox=(w-S)/2,X=v=>ox+v*S,Y=v=>v*h;
+ c.fillStyle=P.sky;c.fillRect(0,0,w,h);const SW=w;w=S;
+ c.fillStyle=P.sun;c.beginPath();c.arc(Math.min(X(.8),SW*.86),Y(.2),Math.min(SW*.07,h*.14),0,7);c.fill();
+ // Mawenzi
+ c.fillStyle=P.mw;c.beginPath();c.moveTo(X(-.02),Y(.86));
+ for(let i=0;i<=24;i++){const t=i/24,x=-.02+t*.36,pk=1-Math.abs(t-.5)*2;c.lineTo(X(x),Y(.86-pk*.36-(i%2?r()*.06:0)*pk))}
+ c.lineTo(X(.34),Y(.9));c.fill();
+ // Kibo
+ const kibo=new Path2D(),pts=[];
+ for(let i=0;i<=40;i++){const t=i/40;pts.push([-.04+t*.4,.94-.64*t*t+(r()-.5)*.008])}
+ for(let i=1;i<=20;i++){const t=i/20;pts.push([.36+t*.28,.30+(r()-.5)*.01+(i==6||i==15?.008:0)])}
+ for(let i=1;i<=40;i++){const u=i/40;pts.push([.64+u*.42,.30+.54*(1-(1-u)*(1-u))+(r()-.5)*.008])}
+ kibo.moveTo(X(-.04),Y(1));pts.forEach(p=>kibo.lineTo(X(p[0]),Y(p[1])));kibo.lineTo(X(1.06),Y(1));kibo.closePath();
+ c.fillStyle=P.m;c.fill(kibo);
+ c.save();c.clip(kibo);
+ c.fillStyle=P.sh;c.beginPath();c.moveTo(X(.5),Y(.28));c.lineTo(X(.66),Y(.28));c.lineTo(X(1.08),Y(.86));c.lineTo(X(1.08),Y(1));c.lineTo(X(.74),Y(1));c.closePath();c.fill();
+ c.strokeStyle=old?'#ffffff22':'#ffffff14';c.lineWidth=Math.max(1,w/900);
+ for(let i=0;i<14;i++){const x0=.38+r()*.26;c.beginPath();c.moveTo(X(x0),Y(.31));c.quadraticCurveTo(X(x0+(x0-.5)*.5),Y(.5),X(x0+(x0-.5)*1.3),Y(.78));c.stroke()}
+ c.fillStyle=P.ice;
+ if(old){c.beginPath();c.moveTo(X(.3),Y(.25));c.lineTo(X(.7),Y(.25));
+   for(let i=0;i<=30;i++){const x=.7-i/30*.4,tg=Math.pow(Math.max(0,Math.sin(i*1.7+1)),3);c.lineTo(X(x),Y(.355+tg*.1+r()*.02))}c.closePath();c.fill();}
+ else{[[.37,.29,.45,.325,.41,.34],[.48,.29,.515,.305,.5,.312],[.565,.29,.62,.31,.6,.345]].forEach(a=>{c.beginPath();c.moveTo(X(a[0]),Y(a[1]));c.lineTo(X(a[2]),Y(a[1]));c.lineTo(X(a[2]),Y(a[3]));c.lineTo(X(a[4]),Y(a[5]));c.lineTo(X(a[0]),Y(a[3]));c.closePath();c.fill()})}
+ c.restore();
+ // cinturão de nuvens
+ c.fillStyle=P.cl;for(let i=0;i<16;i++){const x=i/15,y=.7+Math.sin(i*2.1)*.02;c.beginPath();c.ellipse(X(x),Y(y),S*(.07+r()*.05),Y(.035+r()*.02),0,0,7);c.fill()}
+ // savana e acácias
+ c.fillStyle=P.gr;c.beginPath();c.moveTo(0,Y(.88));for(let i=0;i<=20;i++)c.lineTo(X(i/20),Y(.87+Math.sin(i*.9)*.01));c.lineTo(X(1),h);c.lineTo(X(0),h);c.fill();
+ c.fillStyle=P.ac;c.strokeStyle=P.ac;
+ [[.08,.9,1],[.2,.92,.7],[.71,.9,1.25],[.9,.93,.8]].forEach(([x,y,s])=>{const k=Math.min(w,h*1.8)*s;c.lineWidth=k*.012;c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(x)+k*.01,Y(y)-k*.085);c.stroke();c.beginPath();c.ellipse(X(x)+k*.012,Y(y)-k*.095,k*.075,k*.018,0,0,7);c.fill()});
+ if(old){c.fillStyle=P.m;c.font=`900 ${Math.round(Math.min(SW*.12,h*.2))}px Anybody, sans-serif`;c.fillText('1912',Math.max(X(.06),16),Y(.24));
+   const g=rng(3);c.fillStyle='#00000018';for(let i=0;i<SW*h/180;i++)c.fillRect(g()*SW,g()*h,1.2,1.2)}
+}
+const fig=document.getElementById('hfig'),cv=document.getElementById('liq'),cx=cv.getContext('2d');
+const A=document.createElement('canvas'),B=document.createElement('canvas'),T=document.createElement('canvas'),M=document.createElement('canvas');
+const mx=M.getContext('2d',{willReadFrequently:true});
+let W=0,Hh=0,dpr=1,trail=[],full={r:0},last=-1e4,heroOn=true;
+function layout(){dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;Hh=fig.clientHeight;
+ for(const c of [cv,A,B,T]){c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr)}
+ M.width=Math.ceil(W/4);M.height=Math.ceil(Hh/4);
+ for(const [c,P,o] of [[A,P_NOW,0],[B,P_OLD,1]]){const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);scene(g,W,Hh,P,o)}
+ drawHero()}
+function addPt(x,y){const p=trail[trail.length-1];if(p){const d=Math.hypot(x-p.x,y-p.y),n=Math.min(12,Math.floor(d/10));for(let i=1;i<=n;i++)trail.push({x:p.x+(x-p.x)*i/n,y:p.y+(y-p.y)*i/n,l:1})}trail.push({x,y,l:1});if(trail.length>260)trail.splice(0,trail.length-260)}
+fig.addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect();addPt(e.clientX-b.left,e.clientY-b.top);last=performance.now()});
+fig.addEventListener('pointerleave',()=>{trail.length&&(trail[trail.length-1].end=1)});
+function drawHero(){
+ const mw=M.width,mh=M.height,R=Math.max(14,Math.min(W,Hh)*.075)/4;
+ mx.clearRect(0,0,mw,mh);
+ for(const p of trail){const r=R*(.35+.65*p.l),g=mx.createRadialGradient(p.x/4,p.y/4,0,p.x/4,p.y/4,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(p.x/4,p.y/4,r,0,7);mx.fill()}
+ if(full.r>0){mx.fillStyle='#000';mx.beginPath();mx.arc(mw*.5,mh*.32,full.r*Math.hypot(mw,mh),0,7);mx.fill()}
+ const im=mx.getImageData(0,0,mw,mh),d=im.data;
+ for(let i=3;i<d.length;i+=4){const a=d[i];d[i]=a<96?0:a>136?255:(a-96)*6.375}
+ mx.putImageData(im,0,0);
+ const t=T.getContext('2d');t.globalCompositeOperation='copy';t.drawImage(B,0,0);t.globalCompositeOperation='destination-in';t.imageSmoothingEnabled=true;t.drawImage(M,0,0,T.width,T.height);
+ cx.globalCompositeOperation='copy';cx.drawImage(A,0,0);cx.globalCompositeOperation='source-over';cx.drawImage(T,0,0)}
+let ht=0;
+function heroLoop(now){
+ const dt=Math.min(.05,(now-(heroLoop.p||now))/1000);heroLoop.p=now;ht+=dt;
+ if(!reduce&&now-last>2600&&full.r===0){const x=W*(.5+.22*Math.sin(ht*.7)),y=Hh*(.36+.1*Math.sin(ht*1.3));addPt(x,y)}
+ for(const p of trail)p.l-=dt*.85;trail=trail.filter(p=>p.l>0);
+ if(heroOn)drawHero();requestAnimationFrame(heroLoop)}
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(fig);
+const tog=document.getElementById('tog');
+tog.addEventListener('click',()=>{const on=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',on);tog.textContent=on?'Voltar para hoje':'Mostrar 1912 inteiro';
+ if(window.gsap&&!reduce)gsap.to(full,{r:on?1:0,duration:1.1,ease:'power3.inOut'});else{full.r=on?1:0;drawHero()}});
+layout();addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,120)});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(layout);
+requestAnimationFrame(heroLoop);
+
+if(!window.THREE||!window.gsap){document.querySelectorAll('.cur').forEach(c=>c.remove());}
+else{
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- 2. 3D product flip: Kibo ---------- */
+const kc=document.getElementById('kibo');
+const kr=new THREE.WebGLRenderer({canvas:kc,antialias:true,alpha:true});kr.setPixelRatio(Math.min(devicePixelRatio,2));
+const ks=new THREE.Scene(),kcam=new THREE.PerspectiveCamera(36,1,.1,50);kcam.position.set(0,6.2,8.8);kcam.lookAt(0,.2,0);
+const HM=2.5,RM=3.5,SR=90,ST=180,kv=[],ki=[];
+const hf=(x,z)=>{const r=Math.hypot(x,z),th=Math.atan2(z,x);let h;
+ if(r<.16)h=.965+.035*Math.pow(r/.16,3);else{const s=Math.min(1,(r-.16)/.84);h=Math.pow(1-s,1.75)+.007*Math.sin(th*23+r*9)*s*(1-s)*4}
+ h+=.36*Math.exp(-((x-.5)**2+(z+.05)**2)/.012)*(.8+.4*Math.sin(x*60)*Math.cos(z*50));
+ h+=.12*Math.exp(-((x+.52)**2+(z-.12)**2)/.05);return Math.max(0,r>=1?0:h)};
+for(let i=0;i<=SR;i++)for(let j=0;j<=ST;j++){const r=i/SR,t=j/ST*Math.PI*2,x=r*Math.cos(t),z=r*Math.sin(t);kv.push(x*RM,hf(x,z)*HM,z*RM)}
+for(let i=0;i<SR;i++)for(let j=0;j<ST;j++){const a=i*(ST+1)+j,b=a+ST+1;ki.push(a,a+1,b,b,a+1,b+1)}
+const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.Float32BufferAttribute(kv,3));kg.setIndex(ki);kg.computeVertexNormals();
+const C=ZONES.map(z=>new THREE.Color(z.bg));C[4]=new THREE.Color('#f4fafd');
+const KU={uZone:{value:0},c0:{value:C[0]},c1:{value:C[1]},c2:{value:C[2]},c3:{value:C[3]},c4:{value:C[4]}};
+const km=new THREE.ShaderMaterial({uniforms:KU,extensions:{derivatives:true},
+vertexShader:`varying float vH;varying vec3 vN;void main(){vH=position.y/${HM.toFixed(2)};vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform vec3 c0,c1,c2,c3,c4;uniform float uZone;varying float vH;varying vec3 vN;
+float ln(float h,float b){float w=fwidth(h)*1.4;return 1.-smoothstep(0.,w,abs(h-b));}
+void main(){float h=vH,B1=.196,B2=.3925,B3=.628,B4=.824;
+ vec3 c=c0;c=mix(c,c1,step(B1,h));c=mix(c,c2,step(B2,h));c=mix(c,c3,step(B3,h));c=mix(c,c4,step(B4,h));
+ float idx=step(B1,h)+step(B2,h)+step(B3,h)+step(B4,h);float act=1.-smoothstep(0.,.75,abs(idx-uZone));
+ float d=max(dot(normalize(vN),normalize(vec3(.55,.75,.5))),0.);
+ vec3 dim=(mix(c,vec3(dot(c,vec3(.3,.59,.11))),.55)*.7+.1)*(.55+.6*d);
+ vec3 col=mix(dim,c*(.78+.42*d),act);
+ float e=max(max(ln(h,B1),ln(h,B2)),max(ln(h,B3),ln(h,B4)));
+ col=mix(col,vec3(1.),e*.55);gl_FragColor=vec4(col,1.);}`});
+const kgp=new THREE.Group(),kmesh=new THREE.Mesh(kg,km);kgp.add(kmesh);kgp.rotation.x=.08;ks.add(kgp);
+const flip={y:-.6};kgp.position.y=.5;let zone=0,kOn=false;
+function ksize(){const s=kc.parentElement,w=s.clientWidth,h=s.clientHeight;kr.setSize(w,h,false);kcam.aspect=w/h;kcam.fov=w/h<1?52:38;kcam.updateProjectionMatrix()}
+ksize();addEventListener('resize',ksize);
+const zalt=document.getElementById('zalt');
+function setZone(i){if(i===zone)return;const up=i>zone;zone=i;const z=ZONES[i];
+ gsap.to(zs,{'--zbg':z.bg,'--zink':z.ink,duration:.7,ease:'power2.out'});
+ gsap.to(KU.uZone,{value:i,duration:reduce?0:.9,ease:'power2.inOut'});
+ if(!reduce){gsap.to(flip,{y:flip.y+(up?Math.PI:-Math.PI),duration:1.1,ease:'power3.inOut'});
+  gsap.fromTo(kgp.position,{y:.5},{y:.85,duration:.55,yoyo:true,repeat:1,ease:'power2.out'});
+  gsap.timeline().to(zalt,{clipPath:'inset(0 0 100% 0)',duration:.3}).add(()=>zalt.textContent=z.a).fromTo(zalt,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.45})}
+ else zalt.textContent=z.a}
+document.querySelectorAll('.zona').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onToggle:s=>s.isActive&&setZone(+el.dataset.i)}));
+ScrollTrigger.create({trigger:zs,start:'top bottom',end:'bottom top',onToggle:s=>kOn=s.isActive});
+
+/* ---------- 3. Object click momentum: rochas ---------- */
+const rc=document.getElementById('rocks'),vs=document.getElementById('vulcao');
+const rr=new THREE.WebGLRenderer({canvas:rc,antialias:true,alpha:true});rr.setPixelRatio(Math.min(devicePixelRatio,2));
+const rs=new THREE.Scene(),rcam=new THREE.PerspectiveCamera(40,1,.1,80);rcam.position.set(0,0,16);
+rs.add(new THREE.AmbientLight(0x8a7468,.55));const dl=new THREE.DirectionalLight(0xfff0e0,1.15);dl.position.set(5,7,9);rs.add(dl);
+const pl=new THREE.PointLight(0xff6a2b,2.6,26);pl.position.set(0,-7,5);rs.add(pl);
+const hsh=(x,y,z)=>{const s=Math.sin(x*12.99+y*78.23+z*37.71)*43758.55;return s-Math.floor(s)};
+const NR=innerWidth<700?16:28,rocks=[];
+for(let i=0;i<NR;i++){const s=.45+Math.random()*.6,g=new THREE.IcosahedronGeometry(s,1),p=g.attributes.position;
+ for(let k=0;k<p.count;k++){const x=+p.getX(k).toFixed(3),y=+p.getY(k).toFixed(3),z=+p.getZ(k).toFixed(3),f=1+(hsh(x,y,z)-.5)*.42;p.setXYZ(k,x*f,y*f*.85,z*f)}
+ g.computeVertexNormals();
+ const lava=i%9===0,m=new THREE.MeshStandardMaterial({color:lava?0x3a2620:0x4a403b,roughness:.95,flatShading:true,emissive:lava?0xff4d14:0x000000,emissiveIntensity:lava?.55:0});
+ const me=new THREE.Mesh(g,m);me.position.set((Math.random()-.5)*14,(Math.random()-.5)*8,(Math.random()-.5)*2);me.rotation.set(Math.random()*6,Math.random()*6,0);
+ rs.add(me);rocks.push({m:me,r:s,v:new THREE.Vector3(),w:new THREE.Vector3()})}
+const mouse=new THREE.Vector3(99,99,0),ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),nd=new THREE.Vector2();
+function toWorld(e){const b=rc.getBoundingClientRect();nd.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(nd,rcam);ray.ray.intersectPlane(plane,mouse)}
+vs.addEventListener('pointermove',toWorld);vs.addEventListener('pointerleave',()=>mouse.set(99,99,0));
+vs.addEventListener('pointerdown',e=>{toWorld(e);for(const o of rocks){const d=o.m.position.clone().sub(mouse);const L=Math.max(.4,d.length());o.v.add(d.normalize().multiplyScalar(26*Math.exp(-L/3.2)));o.w.set(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(8)}});
+let rOn=false,cx0=0,cy0=0;
+function rsize(){const w=vs.clientWidth,h=vs.clientHeight;rr.setSize(w,h,false);rcam.aspect=w/h;rcam.updateProjectionMatrix();cx0=w>760?3.6:0;cy0=w>760?0:-4;rcam.position.z=w>760?16:24}
+rsize();addEventListener('resize',rsize);
+new IntersectionObserver(es=>{rOn=es[0].isIntersecting}).observe(vs);
+const tmp=new THREE.Vector3();
+function stepRocks(dt){
+ for(const o of rocks){const p=o.m.position;
+  o.v.x+=(cx0-p.x)*.9*dt;o.v.y+=(cy0-p.y)*.9*dt;o.v.z+=-p.z*2*dt;
+  tmp.copy(p).sub(mouse);const L=tmp.length();if(L<3.2){o.v.add(tmp.normalize().multiplyScalar((3.2-L)*9*dt))}}
+ for(let i=0;i<rocks.length;i++)for(let j=i+1;j<rocks.length;j++){const a=rocks[i],b=rocks[j];tmp.copy(b.m.position).sub(a.m.position);const L=tmp.length(),mn=(a.r+b.r)*.92;
+  if(L<mn&&L>1e-4){tmp.multiplyScalar(1/L);const push=(mn-L)*.5;a.m.position.addScaledVector(tmp,-push);b.m.position.addScaledVector(tmp,push);
+   const rv=tmp.dot(b.v.clone().sub(a.v));if(rv<0){a.v.addScaledVector(tmp,rv*.5);b.v.addScaledVector(tmp,-rv*.5)}}}
+ const damp=Math.pow(.25,dt);
+ for(const o of rocks){o.v.multiplyScalar(damp);o.m.position.addScaledVector(o.v,dt);o.w.multiplyScalar(Math.pow(.5,dt));
+  o.m.rotation.x+=(o.w.x+o.v.y*.3)*dt;o.m.rotation.y+=(o.w.y+o.v.x*.3)*dt;o.m.rotation.z+=o.w.z*dt}}
+
+/* ---------- 4. Agentic build: rotas ---------- */
+const rpin=document.getElementById('rpin'),cards=[...document.querySelectorAll('.card')],rt=document.getElementById('rt');
+const CR=[{n:'Guia',c:'#2f6b1f'},{n:'Carregador',c:'#b0661c'},{n:'Cozinheiro',c:'#7a3b2a'}];
+const curs=CR.map(o=>{const d=document.createElement('div');d.className='cur';d.innerHTML=`<svg viewBox="0 0 22 28"><path d="M1 1v21l5.5-5 4 9 3.5-1.6-4-8.8H17z" fill="${o.c}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:${o.c}">${o.n}</span>`;rpin.appendChild(d);return d});
+if(!reduce){
+ const cen=el=>({x:el.offsetLeft+el.offsetWidth*.5,y:el.offsetTop+el.offsetHeight*.55});
+ const OFF=[[-1,.5],[0,1],[1,.4],[-1,.8],[0,1.1],[1,.9]];
+ const off=i=>({x:OFF[i][0]*rpin.clientWidth*.42,y:OFF[i][1]*rpin.clientHeight*.55});
+ gsap.set(curs,{x:(i)=>[-60,rpin.clientWidth*.5,rpin.clientWidth+40][i],y:()=>rpin.clientHeight+40});
+ gsap.set(rt,{clipPath:'inset(0 100% 0 0)'});
+ cards.forEach((c,i)=>gsap.set(c,{x:()=>off(i).x,y:()=>off(i).y,rotation:[-9,6,-4,8,-7,5][i],opacity:0}));
+ const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#rotas',start:'top top',end:()=>'+='+Math.round(innerHeight*2.6),pin:rpin,scrub:.6,invalidateOnRefresh:true}});
+ tl.to(curs[0],{x:()=>rt.offsetLeft,y:()=>rt.offsetTop+rt.offsetHeight*.5,duration:.5})
+   .to(rt,{clipPath:'inset(0 0% 0 0)',duration:.8,ease:'none'})
+   .to(curs[0],{x:()=>rt.offsetLeft+Math.min(rt.offsetWidth,rt.scrollWidth),duration:.8,ease:'none'},'<');
+ cards.forEach((c,i)=>{const k=curs[i%3],L='c'+i;
+  tl.to(k,{x:()=>cen(c).x+off(i).x,y:()=>cen(c).y+off(i).y,duration:.55},i===0?'>':'-=.35')
+    .to(c,{opacity:1,duration:.2},'<.35')
+    .to(k,{scale:.82,duration:.08})
+    .addLabel(L)
+    .to(c,{x:0,y:0,rotation:0,duration:.6},L)
+    .to(k,{x:()=>cen(c).x,y:()=>cen(c).y,duration:.6},L)
+    .to(k,{scale:1,duration:.08})});
+ tl.to(curs,{x:(i)=>[-80,rpin.clientWidth*.5,rpin.clientWidth+60][i],y:(i)=>[rpin.clientHeight*.2,-60,rpin.clientHeight*.3][i],duration:.6,stagger:.05});
+}else curs.forEach(c=>c.remove());
+
+/* ---------- loop ---------- */
+const clk=new THREE.Clock();let kt=0;
+function loop(){const dt=Math.min(clk.getDelta(),.05);
+ if(kOn){kt+=reduce?0:dt;kgp.rotation.y=flip.y+kt*.12;kr.render(ks,kcam)}
+ if(rOn){stepRocks(reduce?0:dt);rr.render(rs,rcam)}
+ requestAnimationFrame(loop)}
+loop();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
