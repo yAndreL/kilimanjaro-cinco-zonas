@@ -8,37 +8,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: documental, frases curtas, cada zona fala do que se vê nela.
-   IDEA: a página é a própria subida: um campo de cor por zona climática, da plantação ao gelo.
-   PICTURE: pôster da montanha com o gelo de 1912 escondido sob o cursor; Kibo em 3D que vira a cada zona.
+/* VOICE: documental, frases curtas; as fotos reais mostram, o texto explica.
+   IDEA: a página é a própria subida: um campo de cor por zona climática, cada um com a foto da zona.
+   PICTURE: a foto do Kilimanjaro visto de Amboseli; o gelo de 1993 escondido sob o cursor na imagem de satélite de 2000.
    COLOUR and TYPE: ouro de savana, verde de bananeira, floresta, ocre de charneca, lava e gelo; Anybody condensada nos títulos, Instrument Sans no texto.
-   LAYOUT: blocos de cor de borda a borda; zonas com palco 3D fixo à direita; rotas montadas por cursores da equipe. */
-:root{color-scheme:light;--gold:#e8b23a;--slate:#2c3147;--ice:#dff0f7;--night:#13233b;--lava:#2a2220;--paper:#ffffff;--ink:#13233b}
+   LAYOUT: blocos de cor de borda a borda; zonas com foto fixa à direita que troca por recorte; rotas montadas por cursores da equipe. */
+:root{color-scheme:light;--gold:#e8b23a;--slate:#1f2a44;--ice:#dff0f7;--night:#13233b;--lava:#2a2220;--paper:#ffffff;--ink:#13233b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--gold);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Anybody",system-ui,sans-serif;margin:0;text-wrap:balance}
 a{color:inherit}
+img{display:block}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:600 15px/1 "Instrument Sans",sans-serif;background:var(--slate);color:#fff;text-decoration:none;cursor:pointer}
 .pill:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.pill.ghost{background:#ffffffcc;color:var(--slate)}
+.cred{font-size:12px;opacity:.8}
 
 /* hero */
-.hero{position:relative;padding:20px max(5vw,16px) 0}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-nav b{font:800 18px/1 "Anybody",sans-serif;font-variation-settings:"wdth" 120}
-.htop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px clamp(16px,4vw,56px);align-items:flex-end;margin-top:clamp(28px,6vh,64px)}
-.hero h1{font-size:clamp(64px,13.5vw,210px);line-height:.82;font-weight:900;font-variation-settings:"wdth" 58;letter-spacing:-.01em;color:var(--slate)}
-.hero .lede{flex:0 1 34ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin:0 0 .5em}
-.hfig{position:relative;height:clamp(300px,58vh,640px);margin:clamp(12px,3vh,28px) calc(-1*max(5vw,16px)) 0;touch-action:pan-y;cursor:crosshair}
-.hfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hcap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;background:#c4862b;color:#1c1408;padding:14px max(5vw,16px);margin:0 calc(-1*max(5vw,16px))}
-.hcap p{margin:0;max-width:62ch}
+.hero{position:relative;height:min(88svh,920px);min-height:520px;overflow:hidden;color:var(--slate)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero nav{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(5vw,16px)}
+.hero nav b{font:800 18px/1 "Anybody",sans-serif;font-variation-settings:"wdth" 120}
+.hero h1{position:relative;z-index:1;padding:0 max(5vw,16px);margin-top:clamp(8px,3vh,40px);font-size:clamp(64px,13.5vw,210px);line-height:.82;font-weight:900;font-variation-settings:"wdth" 58;letter-spacing:-.01em}
+.hero .cred{position:absolute;right:max(5vw,16px);bottom:12px;color:#fff;text-shadow:0 1px 3px #0009;z-index:1}
+.hbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px;padding:22px max(5vw,16px)}
+.hbar p{margin:0;max-width:52ch;font-size:clamp(17px,1.5vw,20px);line-height:1.45}
+
+/* gelo */
+.gelo{background:var(--night);color:var(--ice);padding:clamp(40px,7vw,96px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center}
+.gelo h2{font-size:clamp(36px,4.6vw,58px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80;margin-bottom:16px}
+.gelo p{margin:0 0 14px;max-width:46ch}
+.gfig{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;touch-action:pan-y;cursor:crosshair;background:#0b1527}
+.gfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gleg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:12px;font-size:14px}
+.gleg .pill{background:var(--ice);color:var(--night)}
 
 /* zonas */
-#zonas{--zbg:#4d7a2e;--zink:#f4f7ec;background:var(--zbg);color:var(--zink);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
-.stage{grid-column:2;grid-row:1/span 5;position:sticky;top:0;height:100svh;align-self:start}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.zalt{position:absolute;left:0;right:0;bottom:clamp(16px,5vh,48px);text-align:center;font:900 clamp(40px,6.2vw,92px)/1 "Anybody",sans-serif;font-variation-settings:"wdth" 70;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+#zonas{--zbg:#4d7a2e;--zink:#f4f7ec;background:var(--zbg);color:var(--zink);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.stage{grid-column:2;grid-row:1/span 5;position:sticky;top:0;height:100svh;align-self:start;padding:4svh max(5vw,16px) 4svh 0}
+.frame{position:relative;height:100%;border-radius:22px;overflow:hidden;background:#0003}
+.ph{position:absolute;inset:0;clip-path:inset(100% 0 0 0)}
+.ph.on{clip-path:inset(0 0 0 0)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.zalt{position:absolute;left:14px;bottom:14px;z-index:99;padding:8px 16px;border-radius:14px;background:var(--zbg);color:var(--zink);font:900 clamp(26px,3.4vw,48px)/1 "Anybody",sans-serif;font-variation-settings:"wdth" 70;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zcred{position:absolute;right:14px;bottom:14px;z-index:99;color:#fff;text-shadow:0 1px 3px #000a;font-size:12px;max-width:45%;text-align:right}
 .zona{grid-column:1;min-height:100svh;display:flex;align-items:center;padding:12svh max(5vw,16px)}
 .zona .t{max-width:440px;padding:22px 24px;border-radius:18px;background:var(--zbg)}
 .zona .n{font-size:15px;opacity:.85;margin:0 0 6px}
@@ -48,18 +61,24 @@ nav b{font:800 18px/1 "Anybody",sans-serif;font-variation-settings:"wdth" 120}
 
 /* vulcão */
 #vulcao{position:relative;background:var(--lava);color:#f3e9e2;min-height:100svh;overflow:hidden}
-#vulcao canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-#vulcao .t{position:relative;z-index:1;max-width:470px;padding:clamp(40px,10vh,96px) max(5vw,16px);pointer-events:none}
+#vulcao>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+#vulcao::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lava) 0%,#2a2220d9 38%,#2a222066 100%);z-index:1}
+#vulcao canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;z-index:2}
+#vulcao .t{position:relative;z-index:3;max-width:470px;padding:clamp(40px,10vh,96px) max(5vw,16px);pointer-events:none}
 #vulcao h2{font-size:clamp(36px,4.6vw,56px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80;margin-bottom:16px}
 #vulcao p{margin:0 0 12px}
 #vulcao .hint{color:#f0a37a}
+#vulcao .cred{position:absolute;right:max(5vw,16px);bottom:14px;z-index:3}
 
 /* rotas */
 #rotas{background:var(--paper);color:var(--ink)}
-.rpin{position:relative;min-height:100svh;padding:clamp(28px,7vh,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:12px 40px;align-items:end;margin-bottom:clamp(18px,4vh,36px);max-width:1240px}
-#rotas h2{font-size:clamp(34px,4.6vw,58px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80}
+.rpin{position:relative;min-height:100svh;padding:clamp(24px,6vh,64px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px 40px;align-items:end;margin-bottom:clamp(16px,3vh,28px);max-width:1240px}
+#rotas h2{font-size:clamp(34px,4.6vw,58px);line-height:1;font-weight:850;font-variation-settings:"wdth" 80;margin-bottom:12px}
 .rhead p{margin:0;color:#3d4a63}
+.rhead figure{margin:0}
+.rhead figure img{width:100%;height:clamp(110px,18vh,170px);object-fit:cover;border-radius:16px}
+.rhead figcaption{margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1240px}
 .card{border-radius:18px;padding:18px 20px;color:var(--ink);will-change:transform}
 .card h3{font-size:24px;line-height:1.05;font-weight:800;font-variation-settings:"wdth" 90}
@@ -69,11 +88,13 @@ nav b{font:800 18px/1 "Anybody",sans-serif;font-variation-settings:"wdth" 120}
 .cur svg{display:block;width:22px;height:28px;filter:drop-shadow(0 1px 1px #0004)}
 .cur span{position:absolute;left:18px;top:20px;padding:3px 10px;border-radius:999px;font:600 13px/1.4 "Instrument Sans",sans-serif;color:#fff;white-space:nowrap}
 
-/* cume e rodapé */
-.cume{background:var(--night);color:var(--ice);padding:clamp(48px,9vw,120px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end}
-.cume .big{font:900 clamp(72px,12vw,180px)/.85 "Anybody",sans-serif;font-variation-settings:"wdth" 60;font-variant-numeric:tabular-nums}
-.cume .big small{display:block;font-size:.22em;font-variation-settings:"wdth" 100;font-weight:700;margin-top:.5em;line-height:1.2}
+/* cume, créditos */
+.cume{background:var(--night);color:var(--ice);padding:clamp(48px,8vw,110px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cume .big{font:900 clamp(72px,12vw,180px)/.85 "Anybody",sans-serif;font-variation-settings:"wdth" 60;font-variant-numeric:tabular-nums;margin-bottom:24px}
+.cume .big small{display:block;font-size:.2em;font-variation-settings:"wdth" 100;font-weight:700;margin-top:.5em;line-height:1.2}
 .cume p{margin:0 0 14px;max-width:56ch}
+.cume figure{margin:0}.cume figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
+.cume figcaption{margin-top:6px}
 .feito{background:var(--ice);color:var(--night);padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .feito h2{font-size:clamp(30px,3.4vw,42px);font-weight:850;font-variation-settings:"wdth" 85;margin-bottom:8px}
 .feito>p{max-width:62ch;margin:0 0 24px}
@@ -81,15 +102,21 @@ nav b{font:800 18px/1 "Anybody",sans-serif;font-variation-settings:"wdth" 120}
 .fx div{background:#fff;border-radius:18px;padding:20px 22px}
 .fx h3{font-size:20px;font-weight:800;font-variation-settings:"wdth" 95;margin-bottom:6px}
 .fx p{margin:0;font-size:15px;color:#3d4a63}
-footer{background:var(--night);color:#b9c6da;padding:22px max(5vw,16px) 36px;font-size:14px}
+footer{background:var(--night);color:#b9c6da;padding:32px max(5vw,16px) 40px;font-size:14px}
+footer h2{font-size:20px;font-weight:800;color:var(--ice);margin-bottom:10px}
+footer ul{margin:0 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 24px}
+footer a{color:#dfe8f5;text-underline-offset:3px}
 
 @media(max-width:760px){
-  .htop{grid-template-columns:minmax(0,1fr)}
+  .hero{height:78svh;min-height:460px}
+  .hero>img{object-position:62% 50%}
+  .gelo{grid-template-columns:minmax(0,1fr)}
   #zonas{grid-template-columns:minmax(0,1fr)}
-  .stage{grid-column:1;grid-row:auto;height:52svh;z-index:1}
-  .za{display:inline}.zalt{display:none}
+  .stage{grid-column:1;grid-row:auto;height:50svh;z-index:1;padding:10px}
+  .za{display:inline}.zalt{display:none}.zcred{max-width:80%}
   .zona{grid-column:1;min-height:90svh;align-items:flex-end;padding:0 16px 8svh;position:relative;z-index:2}
-  .rhead{grid-template-columns:minmax(0,1fr)}
+  #vulcao::before{background:linear-gradient(180deg,var(--lava) 0%,#2a2220d9 45%,#2a222080 100%)}
+  .rhead{grid-template-columns:minmax(0,1fr)}.rhead figure{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card{padding:12px 14px}.card h3{font-size:19px}.card p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .cume{grid-template-columns:minmax(0,1fr)}
@@ -99,61 +126,81 @@ footer{background:var(--night);color:#b9c6da;padding:22px max(5vw,16px) 36px;fon
 </head>
 <body>
 <header class="hero">
+  <img data-k="hero" src="img/hero.jpg" alt="O Kilimanjaro com o topo nevado acima das nuvens, visto da savana de Amboseli, com acácias em primeiro plano">
   <nav><b>Kilimanjaro</b><a class="pill ghost" href="#rotas">Ver as rotas</a></nav>
-  <div class="htop">
-    <h1>Kilimanjaro</h1>
-    <p class="lede">Cinco climas numa subida só: da plantação de banana ao gelo do cume, a 5.895 metros, no ponto mais alto da África.</p>
-  </div>
-  <div class="hfig" id="hfig"><canvas id="liq" aria-label="Ilustração do Kilimanjaro hoje; sob o cursor aparece a montanha em 1912, com muito mais gelo" role="img"></canvas></div>
-  <div class="hcap">
-    <p>Passe o cursor sobre a montanha para ver o gelo de 1912. Desde então, cerca de 85% sumiu: eram 11,4 km² de gelo, e em 2011 restavam 1,76 km².</p>
-    <button class="pill" id="tog" type="button" aria-pressed="false">Mostrar 1912 inteiro</button>
-  </div>
+  <h1>Kilimanjaro</h1>
+  <span class="cred">Foto: Sergey Pesterev, CC BY-SA 4.0</span>
 </header>
+<div class="hbar">
+  <p>Cinco climas numa subida só: da plantação de banana ao gelo do cume, a 5.895 metros, no ponto mais alto da África.</p>
+  <a class="pill" href="#zonas">Começar a subida</a>
+</div>
+
+<section class="gelo" aria-label="O gelo do cume">
+  <div>
+    <h2>O gelo que some</h2>
+    <p>Em 1912, o gelo cobria cerca de 11,4 km² do topo do Kibo. Em 2011, restavam 1,76 km²: cerca de 85% a menos.</p>
+    <p>A imagem é de satélite, de fevereiro de 2000. Passe o cursor sobre o cume para ver o mesmo lugar em fevereiro de 1993.</p>
+  </div>
+  <div>
+    <div class="gfig" id="gfig"><canvas id="liq" role="img" aria-label="Imagem de satélite do cume do Kilimanjaro em 2000; sob o cursor aparece a imagem de 1993, com mais gelo"></canvas></div>
+    <div class="gleg"><span class="cred">Imagens: NASA Earth Observatory, domínio público</span><button class="pill" id="tog" type="button" aria-pressed="false">Mostrar 1993 inteiro</button></div>
+  </div>
+</section>
 
 <section id="zonas" aria-label="As cinco zonas climáticas">
-  <div class="stage"><canvas id="kibo" aria-hidden="true"></canvas><div class="zalt" id="zalt">800 a 1.800 m</div></div>
+  <div class="stage"><div class="frame" id="frame"><div class="zalt" id="zalt">800 a 1.800 m</div><div class="zcred" id="zcred"></div></div></div>
 </section>
 
 <section id="vulcao" aria-label="O vulcão">
+  <img data-k="lava-tower" src="img/lava-tower.jpg" alt="" loading="lazy">
   <canvas id="rocks" aria-hidden="true"></canvas>
   <div class="t">
     <h2>Kibo é um vulcão adormecido</h2>
     <p>O Kilimanjaro tem três cones vulcânicos: Shira, o mais antigo, Mawenzi, com seus picos recortados, e Kibo, o mais alto e o mais novo.</p>
-    <p>Kibo não é considerado extinto: ainda há fumarolas soltando gás dentro da cratera.</p>
+    <p>Kibo não é considerado extinto: ainda há fumarolas soltando gás dentro da cratera. Ao fundo, a Lava Tower, um bloco de lava solidificada a 4.600 metros.</p>
     <p class="hint">Passe o cursor pelas pedras. Clique para arremessar.</p>
   </div>
+  <span class="cred">Foto: Stig Nygaard, CC BY 2.0</span>
 </section>
 
 <section id="rotas">
   <div class="rpin" id="rpin">
     <div class="rhead">
-      <h2 id="rt">Seis caminhos até o Uhuru</h2>
-      <p>Ninguém sobe sozinho: toda expedição leva guias, carregadores e cozinheiros. Role e veja a equipe montar as rotas.</p>
+      <div>
+        <h2 id="rt">Seis caminhos até o Uhuru</h2>
+        <p>Ninguém sobe sozinho: toda expedição leva guias, carregadores e cozinheiros. Role e veja a equipe montar as rotas.</p>
+      </div>
+      <figure><img data-k="carregadores" src="img/carregadores.jpg" alt="Carregadores levando a carga nos acampamentos altos do Kilimanjaro" loading="lazy"><figcaption class="cred">Foto: FokshaAnatolii, CC BY-SA 4.0</figcaption></figure>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <section class="cume">
-  <div class="big">5.895 m<small>Uhuru Peak, na borda da cratera do Kibo</small></div>
   <div>
+    <div class="big">5.895 m<small>Uhuru Peak, na borda da cratera do Kibo</small></div>
     <p>Em 6 de outubro de 1889, o geógrafo alemão Hans Meyer e o alpinista austríaco Ludwig Purtscheller chegaram ao topo. O caminho foi guiado por Yohani Kinyala Lauwo, um chagga das encostas da montanha.</p>
     <p>Lá em cima, o ar tem cerca de metade do oxigênio do nível do mar. Os estudos de 2013 estimam que o gelo do platô pode desaparecer por volta de 2040.</p>
   </div>
+  <figure><img data-k="uhuru" src="img/uhuru.jpg" alt="Placa de madeira do Uhuru Peak com a altitude de 5.895 metros" loading="lazy"><figcaption class="cred">Foto: domínio público</figcaption></figure>
 </section>
 
 <section class="feito" id="feito">
   <h2>Como foi feito</h2>
-  <p>Quatro efeitos do vídeo "10 efeitos de site que não têm cara de IA", adaptados ao Kilimanjaro com Three.js, canvas e GSAP ScrollTrigger.</p>
+  <p>Quatro efeitos do vídeo "10 efeitos de site que não têm cara de IA", adaptados ao Kilimanjaro com fotos reais do Wikimedia Commons, canvas, Three.js e GSAP ScrollTrigger.</p>
   <div class="fx">
-    <div><h3>Liquid cursor reveal</h3><p>O cursor vira uma mancha líquida que mostra a montanha de 1912 por baixo da de hoje. Referência: site do Lando Norris.</p></div>
-    <div><h3>3D product flip</h3><p>O Kibo em 3D vira a cada zona e destaca a faixa de altitude onde você está, como a lata que troca de rótulo. Referência: MAWA.</p></div>
+    <div><h3>Liquid cursor reveal</h3><p>O cursor vira uma mancha líquida que mostra a imagem de satélite de 1993 por baixo da de 2000. Referência: site do Lando Norris.</p></div>
+    <div><h3>Clip-path reveal</h3><p>A foto de cada zona entra por um recorte que sobe, como se você estivesse subindo a montanha. Referência: "We Make Interfaces".</p></div>
     <div><h3>Object click momentum</h3><p>Pedras vulcânicas com física: o cursor empurra, o clique arremessa. Referência: Lusion.</p></div>
     <div><h3>Agentic build</h3><p>Os cursores do guia, do carregador e do cozinheiro montam os cards das rotas conforme você rola. Referência: portfólio do Sahir.</p></div>
   </div>
 </section>
-<footer>Faixas de altitude das zonas são aproximadas e variam conforme a encosta. Dados do gelo: Cullen et al., The Cryosphere, 2013.</footer>
+<footer>
+  <h2>Créditos das fotos</h2>
+  <ul id="creds"></ul>
+  <p>Faixas de altitude das zonas são aproximadas e variam conforme a encosta. Dados do gelo: Cullen et al., The Cryosphere, 2013.</p>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -161,12 +208,15 @@ footer{background:var(--night);color:#b9c6da;padding:22px max(5vw,16px) 36px;fon
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OVR=window.IMG_OVERRIDE||{};
+const P=k=>OVR[k]||('img/'+k+'.jpg');
+document.querySelectorAll('img[data-k]').forEach(el=>{if(OVR[el.dataset.k])el.src=OVR[el.dataset.k]});
 const ZONES=[
- {n:'Cultivo',a:'800 a 1.800 m',bg:'#4d7a2e',ink:'#f4f7ec',t:'As encostas do sul são terra dos chagga: bananeiras, café e milho em solo vulcânico fértil. É daqui que saem as trilhas.'},
- {n:'Floresta tropical',a:'1.800 a 2.800 m',bg:'#143d2b',ink:'#dcebdc',t:'A zona mais úmida da montanha. Figueiras, samambaias gigantes e líquens pendurados nos galhos; macacos colobos preto e branco nas copas.'},
- {n:'Charneca',a:'2.800 a 4.000 m',bg:'#d39345',ink:'#1d160c',t:'As árvores somem e ficam as urzes, as lobélias e os senécios gigantes, plantas que só existem nas montanhas altas da África Oriental.'},
- {n:'Deserto alpino',a:'4.000 a 5.000 m',bg:'#4a3c37',ink:'#f1e9e4',t:'Quase não chove. O sol queima de dia e tudo congela à noite. Entre as pedras vulcânicas, quase nada cresce.'},
- {n:'Ártico',a:'acima de 5.000 m',bg:'#dff0f7',ink:'#13233b',t:'Cinzas, a cratera do Kibo e o que resta das geleiras. A subida final começa à meia-noite para chegar ao cume no nascer do sol.'}
+ {n:'Cultivo',a:'800 a 1.800 m',bg:'#4d7a2e',ink:'#f4f7ec',k:'z1-cultivo',pos:'50% 35%',alt:'O Kilimanjaro visto de Moshi, emoldurado por árvores',c:'Erasmus Kamugisha, CC BY-SA 4.0',t:'As encostas do sul são terra dos chagga: bananeiras, café e milho em solo vulcânico fértil. É daqui, perto de cidades como Moshi, que saem as trilhas.'},
+ {n:'Floresta tropical',a:'1.800 a 2.800 m',bg:'#143d2b',ink:'#dcebdc',k:'z2-floresta',pos:'50% 50%',alt:'Trilha de terra na floresta montana, com árvores cobertas de musgo e líquens',c:'Jorge Láscar, CC BY 2.0',t:'A zona mais úmida da montanha. Figueiras, samambaias gigantes e líquens pendurados nos galhos; macacos colobos preto e branco nas copas.'},
+ {n:'Charneca',a:'2.800 a 4.000 m',bg:'#d39345',ink:'#1d160c',k:'z3-charneca',pos:'55% 50%',alt:'Senécios gigantes na charneca, com o Kibo ao fundo',c:'Christoph Strässler, CC BY-SA 2.0',t:'As árvores somem e ficam as urzes, as lobélias e os senécios gigantes, plantas que só existem nas montanhas altas da África Oriental.'},
+ {n:'Deserto alpino',a:'4.000 a 5.000 m',bg:'#4a3c37',ink:'#f1e9e4',k:'z4-deserto',pos:'50% 50%',alt:'Trilha longa atravessando o deserto alpino de cascalho vulcânico',c:'Jorge Láscar, CC BY 2.0',t:'Quase não chove. O sol queima de dia e tudo congela à noite. Entre as pedras vulcânicas, quase nada cresce.'},
+ {n:'Ártico',a:'acima de 5.000 m',bg:'#dff0f7',ink:'#13233b',k:'z5-artico',pos:'50% 50%',alt:'Paredões de gelo da geleira Furtwängler no topo do Kibo',c:'Chris 73, CC BY-SA 3.0',t:'Cinzas, a cratera do Kibo e o que resta das geleiras, como a Furtwängler. A subida final começa à meia-noite para chegar ao cume no nascer do sol.'}
 ];
 const ROUTES=[
  {n:'Marangu',d:'5 a 6 dias',t:'A única com cabanas em vez de barracas. Sobe e desce pelo mesmo caminho, a sudeste.',c:'#4d7a2e',k:'#f4f7ec'},
@@ -176,64 +226,49 @@ const ROUTES=[
  {n:'Umbwe',d:'6 a 7 dias',t:'A mais íngreme e direta. Pouco tempo para o corpo se acostumar.',c:'#4a3c37',k:'#f1e9e4'},
  {n:'Circuito Norte',d:'8 a 9 dias',t:'A mais longa: contorna o Kibo pelo norte antes do ataque ao cume.',c:'#143d2b',k:'#dcebdc'}
 ];
-const zs=document.getElementById('zonas');
+const CREDS=[
+ ['Kilimanjaro visto de Amboseli','Sergey Pesterev','CC BY-SA 4.0','Kilimanjaro_from_Amboseli.jpg'],
+ ['Gelo do Kibo em 2000','NASA Earth Observatory','domínio público','Snow_and_Ice_on_Kilimanjaro-2000.jpg'],
+ ['Gelo do Kibo em 1993','NASA Earth Observatory','domínio público','Snow_and_Ice_on_Kilimanjaro-1993.jpg'],
+ ['O Kilimanjaro visto de Moshi','Erasmus Kamugisha','CC BY-SA 4.0','Mount_Kilimanjaro,Moshi.jpg'],
+ ['Floresta montana','Jorge Láscar','CC BY 2.0','Lascar_Montane_rainforests_biome_(4465641227).jpg'],
+ ['Senécios gigantes','Christoph Strässler','CC BY-SA 2.0','Dendrosenecio_kilimanjari_in_front_of_Kilimanjaro_(16432052644).jpg'],
+ ['Deserto alpino','Jorge Láscar','CC BY 2.0','Lascar_The_long_trail_through_the_alpine_desert_(4464006765).jpg'],
+ ['Geleira Furtwängler','Chris 73','CC BY-SA 3.0','Furtwanler_Glacier_Mt._Kilimanjaro.JPG'],
+ ['Lava Tower','Stig Nygaard','CC BY 2.0','Lava_Tower.jpg'],
+ ['Carregadores nos acampamentos altos','FokshaAnatolii','CC BY-SA 4.0','Kilimanjaro_porters_on_the_higher_camps.jpg'],
+ ['Placa do Uhuru Peak','autor não identificado','domínio público','Kilimanjaro_Uhuru_Peak_Sign.jpg']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('creds').innerHTML=CREDS.map(c=>`<li>${esc(c[0])}: ${esc(c[1])}, ${esc(c[2])}. <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[3])}">Ver no Commons</a></li>`).join('');
+const zs=document.getElementById('zonas'),frame=document.getElementById('frame');
 zs.insertAdjacentHTML('beforeend',ZONES.map((z,i)=>`<div class="zona" data-i="${i}"><div class="t"><p class="n">Zona ${i+1} de 5<span class="za">, ${z.a}</span></p><h2>${z.n}</h2><p>${z.t}</p></div></div>`).join(''));
+frame.insertAdjacentHTML('afterbegin',ZONES.map((z,i)=>`<div class="ph${i?'':' on'}" data-i="${i}"><img src="${esc(P(z.k))}" alt="${esc(z.alt)}" style="object-position:${z.pos}"></div>`).join(''));
+document.getElementById('zcred').textContent='Foto: '+ZONES[0].c;
 document.getElementById('grid').innerHTML=ROUTES.map(r=>`<article class="card" style="background:${r.c};color:${r.k}"><h3>${r.n}</h3><p class="d">${r.d}</p><p>${r.t}</p></article>`).join('');
 
-/* ---------- 1. Liquid cursor reveal ---------- */
-function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const P_NOW={sky:'#e8b23a',sun:'#f4d27a',m:'#2c3147',sh:'#22263a',mw:'#3a405c',cl:'#f6e3b4',gr:'#c4862b',ac:'#2c3147',ice:'#f7f9fb'};
-const P_OLD={sky:'#d8ccb6',sun:'#ebe2d2',m:'#5b5248',sh:'#4b433a',mw:'#6b6155',cl:'#efe7d9',gr:'#b6a585',ac:'#4b433a',ice:'#fdfaf4'};
-function scene(c,w,h,P,old){
- const r=rng(7),S=Math.max(w,h*1.9),ox=(w-S)/2,X=v=>ox+v*S,Y=v=>v*h;
- c.fillStyle=P.sky;c.fillRect(0,0,w,h);const SW=w;w=S;
- c.fillStyle=P.sun;c.beginPath();c.arc(Math.min(X(.8),SW*.86),Y(.2),Math.min(SW*.07,h*.14),0,7);c.fill();
- // Mawenzi
- c.fillStyle=P.mw;c.beginPath();c.moveTo(X(-.02),Y(.86));
- for(let i=0;i<=24;i++){const t=i/24,x=-.02+t*.36,pk=1-Math.abs(t-.5)*2;c.lineTo(X(x),Y(.86-pk*.36-(i%2?r()*.06:0)*pk))}
- c.lineTo(X(.34),Y(.9));c.fill();
- // Kibo
- const kibo=new Path2D(),pts=[];
- for(let i=0;i<=40;i++){const t=i/40;pts.push([-.04+t*.4,.94-.64*t*t+(r()-.5)*.008])}
- for(let i=1;i<=20;i++){const t=i/20;pts.push([.36+t*.28,.30+(r()-.5)*.01+(i==6||i==15?.008:0)])}
- for(let i=1;i<=40;i++){const u=i/40;pts.push([.64+u*.42,.30+.54*(1-(1-u)*(1-u))+(r()-.5)*.008])}
- kibo.moveTo(X(-.04),Y(1));pts.forEach(p=>kibo.lineTo(X(p[0]),Y(p[1])));kibo.lineTo(X(1.06),Y(1));kibo.closePath();
- c.fillStyle=P.m;c.fill(kibo);
- c.save();c.clip(kibo);
- c.fillStyle=P.sh;c.beginPath();c.moveTo(X(.5),Y(.28));c.lineTo(X(.66),Y(.28));c.lineTo(X(1.08),Y(.86));c.lineTo(X(1.08),Y(1));c.lineTo(X(.74),Y(1));c.closePath();c.fill();
- c.strokeStyle=old?'#ffffff22':'#ffffff14';c.lineWidth=Math.max(1,w/900);
- for(let i=0;i<14;i++){const x0=.38+r()*.26;c.beginPath();c.moveTo(X(x0),Y(.31));c.quadraticCurveTo(X(x0+(x0-.5)*.5),Y(.5),X(x0+(x0-.5)*1.3),Y(.78));c.stroke()}
- c.fillStyle=P.ice;
- if(old){c.beginPath();c.moveTo(X(.3),Y(.25));c.lineTo(X(.7),Y(.25));
-   for(let i=0;i<=30;i++){const x=.7-i/30*.4,tg=Math.pow(Math.max(0,Math.sin(i*1.7+1)),3);c.lineTo(X(x),Y(.355+tg*.1+r()*.02))}c.closePath();c.fill();}
- else{[[.37,.29,.45,.325,.41,.34],[.48,.29,.515,.305,.5,.312],[.565,.29,.62,.31,.6,.345]].forEach(a=>{c.beginPath();c.moveTo(X(a[0]),Y(a[1]));c.lineTo(X(a[2]),Y(a[1]));c.lineTo(X(a[2]),Y(a[3]));c.lineTo(X(a[4]),Y(a[5]));c.lineTo(X(a[0]),Y(a[3]));c.closePath();c.fill()})}
- c.restore();
- // cinturão de nuvens
- c.fillStyle=P.cl;for(let i=0;i<16;i++){const x=i/15,y=.7+Math.sin(i*2.1)*.02;c.beginPath();c.ellipse(X(x),Y(y),S*(.07+r()*.05),Y(.035+r()*.02),0,0,7);c.fill()}
- // savana e acácias
- c.fillStyle=P.gr;c.beginPath();c.moveTo(0,Y(.88));for(let i=0;i<=20;i++)c.lineTo(X(i/20),Y(.87+Math.sin(i*.9)*.01));c.lineTo(X(1),h);c.lineTo(X(0),h);c.fill();
- c.fillStyle=P.ac;c.strokeStyle=P.ac;
- [[.08,.9,1],[.2,.92,.7],[.71,.9,1.25],[.9,.93,.8]].forEach(([x,y,s])=>{const k=Math.min(w,h*1.8)*s;c.lineWidth=k*.012;c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(x)+k*.01,Y(y)-k*.085);c.stroke();c.beginPath();c.ellipse(X(x)+k*.012,Y(y)-k*.095,k*.075,k*.018,0,0,7);c.fill()});
- if(old){c.fillStyle=P.m;c.font=`900 ${Math.round(Math.min(SW*.12,h*.2))}px Anybody, sans-serif`;c.fillText('1912',Math.max(X(.06),16),Y(.24));
-   const g=rng(3);c.fillStyle='#00000018';for(let i=0;i<SW*h/180;i++)c.fillRect(g()*SW,g()*h,1.2,1.2)}
-}
-const fig=document.getElementById('hfig'),cv=document.getElementById('liq'),cx=cv.getContext('2d');
+/* ---------- 1. Liquid cursor reveal: satélite 2000 x 1993 ---------- */
+const fig=document.getElementById('gfig'),cv=document.getElementById('liq'),cx=cv.getContext('2d');
 const A=document.createElement('canvas'),B=document.createElement('canvas'),T=document.createElement('canvas'),M=document.createElement('canvas');
 const mx=M.getContext('2d',{willReadFrequently:true});
-let W=0,Hh=0,dpr=1,trail=[],full={r:0},last=-1e4,heroOn=true;
-function layout(){dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;Hh=fig.clientHeight;
+const IA=new Image(),IB=new Image();IA.src=P('gelo-2000');IB.src=P('gelo-1993');
+let W=0,Hh=0,dpr=1,trail=[],full={r:0},last=-1e4,on=false,ready=false;
+const CX=.43,CY=.5;
+function cover(g,img,w,h,label){const s=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+ g.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+ g.font=`900 ${Math.round(Math.min(w,h)*.16)}px Anybody, sans-serif`;g.fillStyle='#ffffffee';g.shadowColor='#0008';g.shadowBlur=12;g.fillText(label,w*.05,h*.2);g.shadowBlur=0}
+function layout(){if(!ready)return;dpr=Math.min(devicePixelRatio||1,2);W=fig.clientWidth;Hh=fig.clientHeight;
  for(const c of [cv,A,B,T]){c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr)}
  M.width=Math.ceil(W/4);M.height=Math.ceil(Hh/4);
- for(const [c,P,o] of [[A,P_NOW,0],[B,P_OLD,1]]){const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);scene(g,W,Hh,P,o)}
- drawHero()}
+ for(const [c,img,l] of [[A,IA,'2000'],[B,IB,'1993']]){const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);cover(g,img,W,Hh,l)}
+ draw()}
 function addPt(x,y){const p=trail[trail.length-1];if(p){const d=Math.hypot(x-p.x,y-p.y),n=Math.min(12,Math.floor(d/10));for(let i=1;i<=n;i++)trail.push({x:p.x+(x-p.x)*i/n,y:p.y+(y-p.y)*i/n,l:1})}trail.push({x,y,l:1});if(trail.length>260)trail.splice(0,trail.length-260)}
 fig.addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect();addPt(e.clientX-b.left,e.clientY-b.top);last=performance.now()});
-fig.addEventListener('pointerleave',()=>{trail.length&&(trail[trail.length-1].end=1)});
-function drawHero(){
- const mw=M.width,mh=M.height,R=Math.max(14,Math.min(W,Hh)*.075)/4;
+function draw(){if(!ready||!W)return;
+ const mw=M.width,mh=M.height,R=Math.max(16,Math.min(W,Hh)*.1)/4;
  mx.clearRect(0,0,mw,mh);
  for(const p of trail){const r=R*(.35+.65*p.l),g=mx.createRadialGradient(p.x/4,p.y/4,0,p.x/4,p.y/4,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(p.x/4,p.y/4,r,0,7);mx.fill()}
- if(full.r>0){mx.fillStyle='#000';mx.beginPath();mx.arc(mw*.5,mh*.32,full.r*Math.hypot(mw,mh),0,7);mx.fill()}
+ if(full.r>0){mx.fillStyle='#000';mx.beginPath();mx.arc(mw*CX,mh*CY,full.r*Math.hypot(mw,mh),0,7);mx.fill()}
  const im=mx.getImageData(0,0,mw,mh),d=im.data;
  for(let i=3;i<d.length;i+=4){const a=d[i];d[i]=a<96?0:a>136?255:(a-96)*6.375}
  mx.putImageData(im,0,0);
@@ -242,14 +277,15 @@ function drawHero(){
 let ht=0;
 function heroLoop(now){
  const dt=Math.min(.05,(now-(heroLoop.p||now))/1000);heroLoop.p=now;ht+=dt;
- if(!reduce&&now-last>2600&&full.r===0){const x=W*(.5+.22*Math.sin(ht*.7)),y=Hh*(.36+.1*Math.sin(ht*1.3));addPt(x,y)}
- for(const p of trail)p.l-=dt*.85;trail=trail.filter(p=>p.l>0);
- if(heroOn)drawHero();requestAnimationFrame(heroLoop)}
-new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(fig);
+ if(on&&ready){if(!reduce&&now-last>2600&&full.r===0)addPt(W*(CX+.14*Math.sin(ht*.8)),Hh*(CY+.1*Math.sin(ht*1.4)));
+  for(const p of trail)p.l-=dt*.85;trail=trail.filter(p=>p.l>0);draw()}
+ requestAnimationFrame(heroLoop)}
+new IntersectionObserver(es=>{on=es[0].isIntersecting}).observe(fig);
 const tog=document.getElementById('tog');
-tog.addEventListener('click',()=>{const on=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',on);tog.textContent=on?'Voltar para hoje':'Mostrar 1912 inteiro';
- if(window.gsap&&!reduce)gsap.to(full,{r:on?1:0,duration:1.1,ease:'power3.inOut'});else{full.r=on?1:0;drawHero()}});
-layout();addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,120)});
+tog.addEventListener('click',()=>{const v=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',v);tog.textContent=v?'Voltar para 2000':'Mostrar 1993 inteiro';
+ if(window.gsap&&!reduce)gsap.to(full,{r:v?1:0,duration:1.1,ease:'power3.inOut'});else{full.r=v?1:0;draw()}});
+Promise.all([IA.decode(),IB.decode()]).then(()=>{ready=true;layout()}).catch(()=>{fig.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 16px 16px;margin:0">Não foi possível carregar as imagens de satélite.</p>')});
+addEventListener('resize',()=>{clearTimeout(layout.t);layout.t=setTimeout(layout,120)});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(layout);
 requestAnimationFrame(heroLoop);
 
@@ -257,46 +293,17 @@ if(!window.THREE||!window.gsap){document.querySelectorAll('.cur').forEach(c=>c.r
 else{
 gsap.registerPlugin(ScrollTrigger);
 
-/* ---------- 2. 3D product flip: Kibo ---------- */
-const kc=document.getElementById('kibo');
-const kr=new THREE.WebGLRenderer({canvas:kc,antialias:true,alpha:true});kr.setPixelRatio(Math.min(devicePixelRatio,2));
-const ks=new THREE.Scene(),kcam=new THREE.PerspectiveCamera(36,1,.1,50);kcam.position.set(0,6.2,8.8);kcam.lookAt(0,.2,0);
-const HM=2.5,RM=3.5,SR=90,ST=180,kv=[],ki=[];
-const hf=(x,z)=>{const r=Math.hypot(x,z),th=Math.atan2(z,x);let h;
- if(r<.16)h=.965+.035*Math.pow(r/.16,3);else{const s=Math.min(1,(r-.16)/.84);h=Math.pow(1-s,1.75)+.007*Math.sin(th*23+r*9)*s*(1-s)*4}
- h+=.36*Math.exp(-((x-.5)**2+(z+.05)**2)/.012)*(.8+.4*Math.sin(x*60)*Math.cos(z*50));
- h+=.12*Math.exp(-((x+.52)**2+(z-.12)**2)/.05);return Math.max(0,r>=1?0:h)};
-for(let i=0;i<=SR;i++)for(let j=0;j<=ST;j++){const r=i/SR,t=j/ST*Math.PI*2,x=r*Math.cos(t),z=r*Math.sin(t);kv.push(x*RM,hf(x,z)*HM,z*RM)}
-for(let i=0;i<SR;i++)for(let j=0;j<ST;j++){const a=i*(ST+1)+j,b=a+ST+1;ki.push(a,a+1,b,b,a+1,b+1)}
-const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.Float32BufferAttribute(kv,3));kg.setIndex(ki);kg.computeVertexNormals();
-const C=ZONES.map(z=>new THREE.Color(z.bg));C[4]=new THREE.Color('#f4fafd');
-const KU={uZone:{value:0},c0:{value:C[0]},c1:{value:C[1]},c2:{value:C[2]},c3:{value:C[3]},c4:{value:C[4]}};
-const km=new THREE.ShaderMaterial({uniforms:KU,extensions:{derivatives:true},
-vertexShader:`varying float vH;varying vec3 vN;void main(){vH=position.y/${HM.toFixed(2)};vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`uniform vec3 c0,c1,c2,c3,c4;uniform float uZone;varying float vH;varying vec3 vN;
-float ln(float h,float b){float w=fwidth(h)*1.4;return 1.-smoothstep(0.,w,abs(h-b));}
-void main(){float h=vH,B1=.196,B2=.3925,B3=.628,B4=.824;
- vec3 c=c0;c=mix(c,c1,step(B1,h));c=mix(c,c2,step(B2,h));c=mix(c,c3,step(B3,h));c=mix(c,c4,step(B4,h));
- float idx=step(B1,h)+step(B2,h)+step(B3,h)+step(B4,h);float act=1.-smoothstep(0.,.75,abs(idx-uZone));
- float d=max(dot(normalize(vN),normalize(vec3(.55,.75,.5))),0.);
- vec3 dim=(mix(c,vec3(dot(c,vec3(.3,.59,.11))),.55)*.7+.1)*(.55+.6*d);
- vec3 col=mix(dim,c*(.78+.42*d),act);
- float e=max(max(ln(h,B1),ln(h,B2)),max(ln(h,B3),ln(h,B4)));
- col=mix(col,vec3(1.),e*.55);gl_FragColor=vec4(col,1.);}`});
-const kgp=new THREE.Group(),kmesh=new THREE.Mesh(kg,km);kgp.add(kmesh);kgp.rotation.x=.08;ks.add(kgp);
-const flip={y:-.6};kgp.position.y=.5;let zone=0,kOn=false;
-function ksize(){const s=kc.parentElement,w=s.clientWidth,h=s.clientHeight;kr.setSize(w,h,false);kcam.aspect=w/h;kcam.fov=w/h<1?52:38;kcam.updateProjectionMatrix()}
-ksize();addEventListener('resize',ksize);
-const zalt=document.getElementById('zalt');
-function setZone(i){if(i===zone)return;const up=i>zone;zone=i;const z=ZONES[i];
+/* ---------- 2. Clip-path reveal: fotos das zonas ---------- */
+const phs=[...frame.querySelectorAll('.ph')],zalt=document.getElementById('zalt'),zcred=document.getElementById('zcred');
+let zone=0,zi=1;
+function setZone(i){if(i===zone)return;const up=i>zone;zone=i;const z=ZONES[i],ph=phs[i],img=ph.querySelector('img');
  gsap.to(zs,{'--zbg':z.bg,'--zink':z.ink,duration:.7,ease:'power2.out'});
- gsap.to(KU.uZone,{value:i,duration:reduce?0:.9,ease:'power2.inOut'});
- if(!reduce){gsap.to(flip,{y:flip.y+(up?Math.PI:-Math.PI),duration:1.1,ease:'power3.inOut'});
-  gsap.fromTo(kgp.position,{y:.5},{y:.85,duration:.55,yoyo:true,repeat:1,ease:'power2.out'});
-  gsap.timeline().to(zalt,{clipPath:'inset(0 0 100% 0)',duration:.3}).add(()=>zalt.textContent=z.a).fromTo(zalt,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.45})}
- else zalt.textContent=z.a}
+ ph.style.zIndex=++zi;
+ if(reduce){gsap.set(ph,{clipPath:'inset(0% 0% 0% 0%)'})}
+ else{gsap.fromTo(ph,{clipPath:up?'inset(100% 0% 0% 0%)':'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.05,ease:'power3.inOut'});
+  gsap.fromTo(img,{scale:1.14,yPercent:up?6:-6},{scale:1,yPercent:0,duration:1.3,ease:'power3.out'})}
+ zalt.textContent=z.a;zcred.textContent='Foto: '+z.c}
 document.querySelectorAll('.zona').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onToggle:s=>s.isActive&&setZone(+el.dataset.i)}));
-ScrollTrigger.create({trigger:zs,start:'top bottom',end:'bottom top',onToggle:s=>kOn=s.isActive});
 
 /* ---------- 3. Object click momentum: rochas ---------- */
 const rc=document.getElementById('rocks'),vs=document.getElementById('vulcao');
@@ -359,13 +366,13 @@ if(!reduce){
 }else curs.forEach(c=>c.remove());
 
 /* ---------- loop ---------- */
-const clk=new THREE.Clock();let kt=0;
+const clk=new THREE.Clock();
 function loop(){const dt=Math.min(clk.getDelta(),.05);
- if(kOn){kt+=reduce?0:dt;kgp.rotation.y=flip.y+kt*.12;kr.render(ks,kcam)}
  if(rOn){stepRocks(reduce?0:dt);rr.render(rs,rcam)}
  requestAnimationFrame(loop)}
 loop();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>ScrollTrigger.refresh());
+addEventListener('load',()=>ScrollTrigger.refresh());
 }
 }
 </script>
